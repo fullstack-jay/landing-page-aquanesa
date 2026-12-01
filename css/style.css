@@ -1090,11 +1090,14 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-card);
   padding: 14px 16px;
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .contact-bar:hover {
   background-color: rgba(11, 45, 85, 0.92);
+  border-color: rgba(79, 200, 207, 0.55);
+  transform: translateX(4px);
 }
 
 .contact-icon {
