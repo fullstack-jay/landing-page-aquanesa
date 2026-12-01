@@ -1,0 +1,1470 @@
+/* ============================================================
+   PT Aquanesa Solusi Lingkungan — Pure CSS (No Build Needed)
+   ============================================================ */
+
+:root {
+  --navy: #0b2d55;
+  --navy-dark: #071f3d;
+  --blue: #1f5fae;
+  --teal: #4fc8cf;
+  --teal-dark: #3ab0b7;
+  --tint: #eef4fb;
+  --line: #d6e2ef;
+  --ink: #0f2138;
+  --muted: #4a5d75;
+  --card-text: #1b2c44;
+
+  --radius-card: 14px;
+  --radius-media: 12px;
+  --radius-tab: 10px;
+  --radius-badge: 8px;
+  --radius-pill: 999px;
+
+  --container-max: 1240px;
+  --pad-x: max(5vw, 16px);
+  --pad-y: clamp(56px, 7vw, 104px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: #ffffff;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Archivo', sans-serif;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Container & Section Defaults */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.section {
+  padding-top: var(--pad-y);
+  padding-bottom: var(--pad-y);
+  scroll-margin-top: 72px;
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 0.5em;
+}
+
+.section-title--white {
+  color: #ffffff;
+}
+
+.section-desc {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section-desc--light {
+  color: #dbe8f6;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-teal {
+  background-color: var(--teal);
+  color: #06233f;
+}
+
+.btn-teal:hover {
+  background-color: var(--teal-dark);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-sm {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+/* ============================================================
+   HEADER (Fixed Top)
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  min-height: 68px;
+  padding: 10px 0;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--navy);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: var(--radius-badge);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--tint);
+  color: var(--blue);
+}
+
+.hamburger-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-badge);
+  color: var(--navy);
+}
+
+.hamburger-btn:hover {
+  background-color: var(--tint);
+}
+
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #ffffff;
+  border-top: 1px solid var(--line);
+  padding: 14px var(--pad-x) 18px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+.mobile-drawer .nav-link {
+  padding: 10px 12px;
+}
+
+.mobile-drawer .btn-cta-mobile {
+  margin-top: 8px;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .nav-desktop,
+  .header-cta {
+    display: none;
+  }
+  .hamburger-btn {
+    display: flex;
+  }
+}
+
+/* Main offset for fixed header */
+main {
+  padding-top: 68px;
+}
+
+/* ============================================================
+   HERO & STATS
+   ============================================================ */
+.hero-banner {
+  position: relative;
+  min-height: min(88svh, 820px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 31, 61, 0.92) 0%,
+    rgba(7, 31, 61, 0.7) 42%,
+    rgba(7, 31, 61, 0.1) 80%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-top: 120px;
+  padding-bottom: clamp(120px, 14vw, 190px);
+}
+
+.hero-kicker {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-size: clamp(38px, 5.6vw, 72px);
+  font-weight: 800;
+  color: #ffffff;
+  max-width: 13em;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  font-size: clamp(17px, 1.6vw, 20px);
+  max-width: 36em;
+  color: #dbe8f6;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.hero-wave svg {
+  width: 100%;
+  height: clamp(60px, 9vw, 120px);
+  display: block;
+}
+
+/* Stats */
+.stats-wrap {
+  background-color: #ffffff;
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+  gap: 12px;
+}
+
+.stat-item {
+  padding: 18px 20px;
+  border-left: 3px solid var(--teal);
+}
+
+.stat-value {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 42px);
+  color: var(--navy);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   TENTANG AQUANESA
+   ============================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.about-media {
+  position: relative;
+}
+
+.about-photo-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 8px solid var(--navy);
+  border-radius: 0 0 50% 50% / 0 0 28% 28%;
+  background-color: var(--tint);
+}
+
+.about-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-quote {
+  position: relative;
+  z-index: 10;
+  margin-top: -64px;
+  margin-left: auto;
+  width: min(88%, 380px);
+  background-color: var(--navy);
+  color: #ffffff;
+  padding: 22px 24px;
+  border-radius: var(--radius-card);
+  box-shadow: 0 14px 32px rgba(7, 31, 61, 0.22);
+}
+
+.about-quote-text {
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.about-quote-author {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-top: 8px;
+}
+
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-paragraphs p {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   VISI & MISI
+   ============================================================ */
+.vision-section {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.vision-text {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: clamp(21px, 2.2vw, 27px);
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.mission-list {
+  list-style: none;
+}
+
+.mission-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  align-items: start;
+}
+
+.mission-item:first-child {
+  padding-top: 0;
+}
+
+.mission-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mission-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--teal);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e4eef9;
+  padding-top: 4px;
+}
+
+/* ============================================================
+   FOKUS KAMI
+   ============================================================ */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.focus-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-card-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--tint);
+}
+
+.focus-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.focus-card:hover .focus-card-img img {
+  transform: scale(1.05);
+}
+
+.focus-card-body {
+  padding: 22px 24px 26px;
+}
+
+.focus-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.focus-card-desc {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   LAYANAN KAMI
+   ============================================================ */
+.services-section {
+  background: linear-gradient(160deg, #1f5fae, #0b2d55 70%);
+}
+
+.services-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.services-intro {
+  font-size: 18px;
+  color: #e4eef9;
+  line-height: 1.6;
+}
+
+.services-photo {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  box-shadow: 0 20px 40px rgba(7, 31, 61, 0.3);
+}
+
+.services-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.services-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-card);
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 12px 30px rgba(7, 31, 61, 0.16);
+}
+
+.service-badge {
+  display: inline-block;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: var(--radius-badge);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.service-card-desc {
+  color: var(--card-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.service-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 18px 0 8px;
+  letter-spacing: 0;
+}
+
+.service-list {
+  padding-left: 20px;
+  color: var(--card-text);
+  font-size: 16px;
+}
+
+.service-list li {
+  margin-bottom: 4px;
+}
+
+.service-list li::marker {
+  color: var(--teal);
+}
+
+/* ============================================================
+   PENDEKATAN KAMI
+   ============================================================ */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.approach-card {
+  background-color: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  transition: box-shadow 0.2s ease;
+}
+
+.approach-card:hover {
+  box-shadow: 0 10px 24px rgba(11, 45, 85, 0.08);
+}
+
+.approach-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-badge);
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.approach-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.approach-desc {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PENGALAMAN PROYEK
+   ============================================================ */
+.projects-section {
+  background-color: var(--tint);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.projects-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-tab {
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: var(--radius-tab);
+  font-size: 15px;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.project-tab:hover {
+  color: var(--blue);
+}
+
+.project-tab.active {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.project-tab-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.project-tab.active .project-tab-count {
+  color: var(--teal);
+}
+
+.projects-photo {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: #ffffff;
+}
+
+.projects-photo img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.projects-panel {
+  background-color: #ffffff;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.projects-panel-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 32px;
+  row-gap: 10px;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.projects-list li::marker {
+  color: var(--teal);
+}
+
+/* ============================================================
+   DOKUMENTASI
+   ============================================================ */
+.docs-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.docs-header .section-title {
+  margin-bottom: 0;
+}
+
+.doc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doc-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-tab);
+  font-size: 14px;
+  font-weight: 600;
+  background-color: var(--tint);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition: all 0.2s ease;
+}
+
+.doc-tab:hover {
+  color: var(--blue);
+}
+
+.doc-tab.active {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.doc-card {
+  position: relative;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--tint);
+}
+
+.doc-card.hidden {
+  display: none;
+}
+
+.doc-card img {
+  width: 100%;
+  height: 176px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.doc-card:hover img {
+  transform: scale(1.05);
+}
+
+.doc-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(7, 31, 61, 0.9), rgba(7, 31, 61, 0.45), transparent);
+  padding: 28px 12px 10px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ============================================================
+   PENGALAMAN TIM KAMI (KLIEN)
+   ============================================================ */
+.clients-section {
+  background-color: var(--tint);
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+
+.client-card {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  transition: box-shadow 0.2s ease;
+}
+
+.client-card:hover {
+  box-shadow: 0 8px 20px rgba(11, 45, 85, 0.08);
+}
+
+.client-card img {
+  max-height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ============================================================
+   LEGALITAS PERUSAHAAN
+   ============================================================ */
+.legality-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: stretch;
+}
+
+.legality-photo {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  min-height: 300px;
+  border: 1px solid var(--line);
+}
+
+.legality-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.legality-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 31, 61, 0.85), rgba(7, 31, 61, 0.3), transparent);
+}
+
+.legality-photo-title {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.legality-card {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: clamp(22px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.legality-badge {
+  display: inline-block;
+  background-color: var(--blue);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-badge);
+  margin-bottom: 14px;
+}
+
+.legality-rows {
+  font-size: 15px;
+}
+
+.legality-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.legality-row:last-child {
+  border-bottom: none;
+}
+
+.legality-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.legality-value {
+  color: var(--ink);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* ============================================================
+   KONTAK / CTA BANNER
+   ============================================================ */
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(7, 31, 61, 0.9);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.contact-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: rgba(11, 45, 85, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  transition: background-color 0.2s ease;
+}
+
+.contact-bar:hover {
+  background-color: rgba(11, 45, 85, 0.92);
+}
+
+.contact-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--teal);
+  color: #06233f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(219, 232, 246, 0.75);
+}
+
+.contact-value {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+.footer-inner {
+  padding-top: clamp(48px, 6vw, 72px);
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.footer-logo-badge {
+  display: inline-block;
+  background-color: #ffffff;
+  border-radius: var(--radius-badge);
+  padding: 6px 12px;
+  margin-bottom: 16px;
+}
+
+.footer-logo-badge img {
+  height: 28px;
+  width: auto;
+}
+
+.footer-tagline {
+  font-size: 15px;
+  font-weight: 500;
+  color: #dbe8f6;
+  margin-bottom: 8px;
+  max-width: 440px;
+}
+
+.footer-address {
+  font-size: 14px;
+  color: #9cb3cc;
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  column-gap: 40px;
+  row-gap: 10px;
+  font-size: 15px;
+  color: #dbe8f6;
+}
+
+.footer-links a:hover {
+  color: var(--teal);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 40px;
+  padding-top: 24px;
+  font-size: 14px;
+  color: #9cb3cc;
+}
+
+/* Floating WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--teal);
+  color: #06233f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(7, 31, 61, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: var(--teal-dark);
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-grid,
+  .vision-grid,
+  .projects-grid,
+  .legality-grid,
+  .contact-inner,
+  .services-top {
+    grid-template-columns: 1fr;
+  }
+
+  .about-media {
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .about-quote {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .focus-grid,
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-nav {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+
+  .section-desc {
+    font-size: 15px;
+  }
+
+  .hero-banner {
+    min-height: 500px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 31, 61, 0.55) 0%,
+      rgba(7, 31, 61, 0.85) 55%,
+      rgba(7, 31, 61, 0.95) 100%
+    );
+  }
+
+  .hero-content {
+    padding-top: 52px;
+    padding-bottom: 84px;
+  }
+
+  .hero-kicker {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 8vw, 40px);
+    margin-bottom: 14px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 22px;
+  }
+
+  .hero-wave svg {
+    height: 48px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item {
+    padding: 12px 14px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+
+  .about-media {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .about-photo-frame {
+    border-width: 6px;
+  }
+
+  .about-quote {
+    margin-top: -44px;
+    width: 92%;
+    padding: 16px 18px;
+  }
+
+  .about-quote-text {
+    font-size: 14px;
+  }
+
+  .about-quote-author {
+    font-size: 13px;
+  }
+
+  .about-paragraphs p {
+    font-size: 15px;
+  }
+
+  .mission-item {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .mission-num {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .mission-text {
+    font-size: 14.5px;
+    padding-top: 2px;
+  }
+
+  .services-top {
+    margin-bottom: 28px;
+  }
+
+  .services-intro {
+    font-size: 15px;
+  }
+
+  .services-photo {
+    clip-path: none;
+  }
+
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-card-desc,
+  .service-list {
+    font-size: 14.5px;
+  }
+
+  .projects-list {
+    grid-template-columns: 1fr;
+    font-size: 14.5px;
+  }
+
+  .docs-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .doc-card img {
+    height: 140px;
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .client-card {
+    height: 68px;
+    padding: 10px;
+  }
+
+  .client-card img {
+    max-height: 32px;
+  }
+
+  .legality-photo {
+    min-height: 210px;
+  }
+
+  .legality-row {
+    grid-template-columns: 105px 1fr;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .contact-bar {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .contact-value {
+    font-size: 14px;
+  }
+
+  .whatsapp-float {
+    width: 44px;
+    height: 44px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
