@@ -3,11 +3,13 @@
    ============================================================ */
 
 :root {
-  --navy: #0b2d55;
-  --navy-dark: #071f3d;
-  --blue: #1f5fae;
-  --teal: #4fc8cf;
-  --teal-dark: #3ab0b7;
+  --navy: #0B2D4D;
+  --navy-dark: #071E35;
+  --blue: #155FAB;
+  --teal: #00A6B4;
+  --teal-light: #6ED0D6;
+  --teal-dark: #008B97;
+  --slate: #A7B3BD;
   --tint: #eef4fb;
   --line: #d6e2ef;
   --ink: #0f2138;
@@ -127,7 +129,7 @@ button {
 
 .btn-teal {
   background-color: var(--teal);
-  color: #06233f;
+  color: #ffffff;
 }
 
 .btn-teal:hover {
@@ -328,7 +330,7 @@ main {
 .hero-kicker {
   font-size: 17px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--teal-light);
   margin-bottom: 14px;
 }
 
@@ -455,7 +457,7 @@ main {
   display: block;
   font-size: 15px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--teal-light);
   margin-top: 8px;
 }
 
@@ -520,7 +522,7 @@ main {
   height: 36px;
   border-radius: 50%;
   background-color: var(--teal);
-  color: var(--navy);
+  color: #ffffff;
   font-weight: 700;
   font-size: 15px;
   display: flex;
@@ -592,7 +594,7 @@ main {
    LAYANAN KAMI
    ============================================================ */
 .services-section {
-  background: linear-gradient(160deg, #1f5fae, #0b2d55 70%);
+  background: linear-gradient(160deg, #155FAB, #0B2D4D 70%);
 }
 
 .services-top {
@@ -787,7 +789,7 @@ main {
 }
 
 .project-tab.active .project-tab-count {
-  color: var(--teal);
+  color: var(--teal-light);
 }
 
 .projects-photo {
@@ -1106,7 +1108,7 @@ main {
   flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--teal);
-  color: #06233f;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1170,7 +1172,7 @@ main {
 
 .footer-address {
   font-size: 14px;
-  color: #9cb3cc;
+  color: var(--slate);
   line-height: 1.6;
   max-width: 440px;
 }
@@ -1191,7 +1193,7 @@ main {
 }
 
 .footer-links a:hover {
-  color: var(--teal);
+  color: var(--teal-light);
 }
 
 .footer-bottom {
@@ -1199,7 +1201,7 @@ main {
   margin-top: 40px;
   padding-top: 24px;
   font-size: 14px;
-  color: #9cb3cc;
+  color: var(--slate);
 }
 
 /* Floating WhatsApp */
@@ -1212,7 +1214,7 @@ main {
   height: 52px;
   border-radius: 50%;
   background-color: var(--teal);
-  color: #06233f;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
