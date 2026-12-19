@@ -1,0 +1,30 @@
+name: Deploy ke Rumahweb (aquanesa.co.id)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:   # bisa dijalankan manual dari tab Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Upload ke hosting via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps          # kalau gagal koneksi, ganti jadi: ftp
+          port: 21
+          server-dir: ./          # akun FTP sudah diarahkan ke public_html
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.idea/**
+            **/node_modules/**
+            README.md
+            .DS_Store
